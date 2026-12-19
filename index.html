@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>My Tasks</h1>
+  <p class="sub" id="today"></p>
+
+  <div class="progress-wrap">
+    <div class="progress" id="progress" role="progressbar" aria-label="Completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="bar"></div></div>
+    <span id="pct">0% complete</span>
+  </div>
+  <div class="chips" aria-live="polite">
+    <span class="chip">Total <strong id="totalCount">0</strong></span>
+    <span class="chip">Done <strong id="completedCount">0</strong></span>
+    <span class="chip">Pending <strong id="pendingCount">0</strong></span>
+    <span class="chip warn" id="overdueChip">Overdue <strong id="overdueCount">0</strong></span>
+  </div>
+
+  <div class="add">
+    <input type="text" id="taskInput" placeholder="What needs doing?" aria-label="New task" autocomplete="off">
+    <input type="date" id="dueInput" aria-label="Due date (optional)">
+    <button type="button" id="addBtn" class="primary">Add task</button>
+  </div>
+  <p class="error" id="error" role="alert"></p>
+
+  <div class="tools">
+    <input type="search" id="searchInput" placeholder="Search tasks" aria-label="Search tasks" autocomplete="off">
+    <select id="sortSelect" aria-label="Sort tasks">
+      <option value="newest">Newest first</option>
+      <option value="oldest">Oldest first</option>
+      <option value="due">Due date (soonest)</option>
+      <option value="az">A to Z</option>
+      <option value="pending">Pending first</option>
+    </select>
+  </div>
+
+  <div class="toolbar">
+    <div class="filters" role="group" aria-label="Filter tasks">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="pending" aria-pressed="false">Pending</button>
+      <button type="button" data-filter="completed" aria-pressed="false">Completed</button>
+    </div>
+    <div class="bulk">
+      <button type="button" id="clearCompletedBtn" class="danger">Clear completed</button>
+      <button type="button" id="clearAllBtn" class="danger">Clear all</button>
+    </div>
+  </div>
+
+  <div id="confirmBar" role="alertdialog" aria-labelledby="confirmText" hidden>
+    <span id="confirmText"></span>
+    <button type="button" id="yesBtn" class="danger">Yes, delete</button>
+    <button type="button" id="noBtn">Cancel</button>
+  </div>
+
+  <p id="empty" hidden></p>
+  <ul id="taskList"></ul>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
